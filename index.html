@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مين برّه السالفة؟</title>
+<meta name="claude:search" content="لعبة جماعية بالعربي على موبايل واحد شبيهة بلعبة الجاسوس: يكتب اللاعبون أسماءهم ويختارون فئة، ويكشف كل لاعب كلمة سرية بالخربشة إلا واحداً هو الجاسوس، ثم يتبادلون الأسئلة ويصوّتون لكشفه. فئات جاهزة وإمكانية تفصيل فئة خاصة.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b1065">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#2b1065;--bg2:#7a1b8a;--card:#ffffff1f;--tx:#fff;--mut:#d9c8f5;--ok:#22c55e;--no:#ef4444;--ac:#f59e0b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 30px) 14px 30px}
+.app{width:100%;max-width:460px}
+.card{background:var(--card);border:1px solid #ffffff30;border-radius:22px;padding:20px 16px;animation:pop .3s ease}
+.c{text-align:center}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+h2,h3{margin:6px 0 10px}.big{font-size:64px}.sub{color:var(--mut);font-size:15px;line-height:1.7}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(180deg,#34d399,#16a34a);color:#fff;font-size:19px;font-weight:800;box-shadow:0 5px 0 #166534}
+.btn:disabled{opacity:.45;box-shadow:none}.btn.sm{padding:10px;font-size:16px}.btn.o{background:#ffffff22;box-shadow:none}
+.how div{background:#ffffff18;border-radius:12px;padding:10px;margin:7px 0;text-align:right}
+.pl{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:18px}
+.av{font-size:28px;background:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+.pl b{flex:1}.x{background:none;border:0;font-size:18px}
+.add{border:2px dashed #ffffff55;border-radius:14px;padding:10px;margin-top:10px}
+.avs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.avb{flex:none;font-size:26px;width:46px;height:46px;border-radius:50%;border:2px solid transparent;background:#ffffff22}.avb.on{border-color:var(--ac)}
+input{width:100%;padding:12px;border-radius:12px;border:0;font:inherit;font-size:17px;margin:6px 0;color:#222}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct{border:0;border-radius:16px;padding:14px 6px;font-weight:700;font-size:17px;color:#fff}
+.ct span{display:block;font-size:34px}
+.sc{position:relative;width:100%;max-width:300px;height:200px;margin:14px auto;border-radius:16px;overflow:hidden;background:#1f1147}
+.under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
+.under .big{font-size:48px}.word{font-size:34px}.under small{color:var(--mut)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.sign{display:inline-block;background:#c08a4b;color:#3b2204;font-weight:800;padding:10px 24px;border-radius:8px;font-size:20px;margin-bottom:10px;border:3px solid #8a5a22}
+.duel{display:flex;align-items:center;justify-content:space-around;font-size:40px;margin:16px 0}.duel b{font-size:17px}.ar{font-size:17px;color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#ffffff25;border-radius:20px;padding:5px 12px;font-size:15px}
+.row{display:flex;justify-content:space-between;background:#ffffff18;border-radius:12px;padding:10px 14px;margin:6px 0}
+.res{font-size:22px;font-weight:800;line-height:1.7;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="app"><div id="root"></div></div>
+<script>
+window.onerror=function(m){var r=document.getElementById("root");if(r&&!r.children.length)r.textContent="حصل خطأ: "+m};
+(function(){"use strict";
+var AV=["🦊","🐻","🐼","🦁","🐸","🐵","🦄","🐯","🐰","🐶","🦉","🐧"];
+var COL=["#ec4899","#0ea5e9","#8b5cf6","#16a34a","#f59e0b","#ef4444","#14b8a6","#6366f1"];
+var CATS=[
+["🦁","حيوانات","أسد,فيل,زرافة,قرد,حصان,جمل,دب,ذئب,تمساح,بطريق,حمار,أرنب"],
+["🥘","أكلات مصرية","كشري,فول,طعمية,ملوخية,محشي,فطير مشلتت,كفتة,حواوشي,رز بلبن,أم علي,كنافة,فتة"],
+["👕","ملابس","قميص,بنطلون,جاكيت,حذاء,شراب,طاقية,كوفية,بدلة,تيشيرت,شورت,فستان,حزام"],
+["🎬","أفلام","تيتانيك,الأسد الملك,سبايدرمان,باتمان,هاري بوتر,توم وجيري,فروزن,اللمبي,إسماعيلية رايح جاي,شريك"],
+["🍥","أنمي","ناروتو,لوفي,غوكو,ساسكي,تانجيرو,زورو,إيرين,ليفاي,ديكو,إيتشيغو"],
+["👨‍⚕️","وظائف","دكتور,مهندس,مدرس,طيار,شرطي,طباخ,نجار,محاسب,فلاح,سواق,حلاق,صحفي"],
+["⚽","لاعبين","ميسي,رونالدو,محمد صلاح,نيمار,مبابي,هالاند,مودريتش,زيدان,مارادونا,بيليه"],
+["⭐","مشاهير","أم كلثوم,عادل إمام,نجيب محفوظ,أحمد زويل,مجدي يعقوب,محمد علي كلاي,أينشتاين,ليوناردو دافنشي,طه حسين,فيروز"],
+["📍","أماكن","مطعم,مستشفى,شاطئ,مطار,مسجد,سينما,ملاهي,ملعب,حديقة,سوبرماركت,مدرسة,بنك"],
+["🚗","عربيات مصرية","فيات 128,لادا,شيفروليه أوبترا,شيفروليه لانوس,شيفروليه كروز,هيونداي إلنترا,هيونداي فيرنا,كيا سيراتو,كيا بيكانتو,نيسان صني,تويوتا كورولا,تويوتا يارس,رينو لوجان,رينو داستر,سكودا أوكتافيا,شيري تيجو,ميتسوبيشي لانسر,سوزوكي سويفت,فورد فوكس,بيجو 206,بيجو 405,فولكس جيتا,هوندا سيفيك,مازدا 3,إم جي 5,جيب رانجلر,تاكسي أبيض,ميكروباص,توك توك,ميني باص"],
+["🏎️","ماركات عربيات","مرسيدس,بي إم دبليو,أودي,تويوتا,هيونداي,كيا,نيسان,شيفروليه,فورد,هوندا,مازدا,فولكس فاجن,بيجو,رينو,فيات,سكودا,ميتسوبيشي,سوزوكي,جيلي,شيري,إم جي,بورش,فيراري,لامبورجيني,تسلا,جيب,لاند روفر,بنتلي,رولز رويس,لادا"],
+["🎲","متنوع","تليفون,عربية,كوبري,مروحة,تلاجة,كرسي,ساعة,نضارة,مفتاح,شنطة,قلم,مصعد"]
+].map(function(c){return{e:c[0],n:c[1],i:c[2].split(",")}});
+var COLS=["#f97316","#ec4899","#8b5cf6","#0ea5e9","#16a34a","#ef4444"];
+var root=document.getElementById("root"),P=[],cat=null,item="",spy=0,sc=[],order=[],qi=0,av=0,cu={n:"",i:[]};
+try{var sv=JSON.parse(localStorage.getItem("spy_p")||"[]");if(sv.length)P=sv}catch(e){}
+function save(){try{localStorage.setItem("spy_p",JSON.stringify(P))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sh(a){return a.map(function(x){return[Math.random(),x]}).sort(function(a,b){return a[0]-b[0]}).map(function(x){return x[1]})}
+function show(h){root.innerHTML=h;window.scrollTo(0,0)}
+function home(){
+show('<div class="card c"><div class="big">🕵️</div><h2>مين برّه السالفة؟</h2><p class="sub">لعبة جماعية على موبايل واحد. كلكم عارفين الكلمة السرية... إلا واحد منكم! اكتشفوه قبل ما يكتشفها.</p><div class="how"><div>👥 من 3 لـ 10 لاعبين</div><div>🔍 كل واحد يخرّبش ويعرف دوره</div><div>💬 اسألوا بعض من غير ما تقولوا الكلمة</div><div>🗳️ صوّتوا على الجاسوس</div></div><button class="btn" id="go">▶ ابدأ</button></div>');
+$("go").onclick=players}
+function players(){
+sc=[];var h='<div class="card"><h3>👥 اللاعبين</h3>';
+P.forEach(function(p,k){h+='<div class="pl" style="background:'+COL[k%COL.length]+'"><span class="av">'+p.a+'</span><b>'+esc(p.n)+'</b><button class="x" data-k="'+k+'">✕</button></div>'});
+if(P.length<10)h+='<div class="add"><div class="avs">'+AV.map(function(a,k){return'<button class="avb'+(k==av?" on":"")+'" data-a="'+k+'">'+a+'</button>'}).join("")+'</div><input id="nm" maxlength="12" placeholder="اسم اللاعب"><button class="btn sm" id="ad">+ إضافة</button></div>';
+h+='<button class="btn" id="nx"'+(P.length<3?" disabled":"")+'>يلا بينا ('+P.length+' لاعبين)</button></div>';
+show(h);
+Array.prototype.forEach.call(root.querySelectorAll(".x"),function(b){b.onclick=function(){P.splice(+b.getAttribute("data-k"),1);save();players()}});
+Array.prototype.forEach.call(root.querySelectorAll(".avb"),function(b){b.onclick=function(){av=+b.getAttribute("data-a");Array.prototype.forEach.call(root.querySelectorAll(".avb"),function(x){x.classList.remove("on")});b.classList.add("on")}});
+if($("ad"))$("ad").onclick=function(){var n=$("nm").value.trim();if(!n)return;P.push({n:n,a:AV[av]});av=(av+1)%AV.length;save();players()};
+$("nx").onclick=cats}
+function cats(){
+var h='<div class="card c"><h3>تلعبوا إيه؟</h3><div class="grid">';
+CATS.forEach(function(c,k){h+='<button class="ct" style="background:'+COLS[k%COLS.length]+'" data-k="'+k+'"><span>'+c.e+'</span>'+c.n+'</button>'});
+h+='<button class="ct" style="background:#475569;grid-column:span 2" id="cu"><span>✨</span>فصّل لعبتك على كيفك</button></div><button class="btn o" id="bk">⬅️ اللاعبين</button></div>';
+show(h);
+Array.prototype.forEach.call(root.querySelectorAll("[data-k]"),function(b){b.onclick=function(){startRound(CATS[+b.getAttribute("data-k")])}});
+$("cu").onclick=custom;$("bk").onclick=players}
+function custom(){
+var h='<div class="card"><h3>✨ فئتك الخاصة</h3><input id="cn" placeholder="اسم الموضوع (مثلاً: أكلات)" value="'+esc(cu.n)+'"><input id="ci" placeholder="اكتب عنصر واضغط إضافة"><button class="btn sm" id="ca">+ إضافة عنصر</button><div class="chips">'+cu.i.map(function(x){return'<span class="chip">'+esc(x)+'</span>'}).join("")+'</div><button class="btn" id="cg"'+(cu.i.length<4?" disabled":"")+'>ابدأ ('+cu.i.length+' عناصر، الحد الأدنى 4)</button><button class="btn o" id="bk">⬅️ رجوع</button></div>';
+show(h);
+$("ca").onclick=function(){cu.n=$("cn").value;var v=$("ci").value.trim();if(v)cu.i.push(v);custom()};
+$("cg").onclick=function(){cu.n=$("cn").value;startRound({e:"✨",n:cu.n||"فئتي",i:cu.i.slice()})};
+$("bk").onclick=function(){cu.n=$("cn").value;cats()}}
+function startRound(c){cat=c;item=c.i[Math.floor(Math.random()*c.i.length)];spy=Math.floor(Math.random()*P.length);pass(0)}
+function pass(i){
+var p=P[i];show('<div class="card c"><p class="sub">ادّي الموبايل لـ</p><div class="big">'+p.a+'</div><h2>'+esc(p.n)+'</h2><p class="sub">عشان يعرف هو اللي برّه اللعبة ولا لأ. الباقيين يبصّوا بعيد!</p><button class="btn" id="nx">أنا '+esc(p.n)+'، اكشف</button></div>');
+$("nx").onclick=function(){reveal(i)}}
+function reveal(i){
+var isSpy=i==spy;
+show('<div class="card c"><p class="sub">خرّبش الصورة عشان تعرف إنت جوّه اللعبة ولا برّه</p><div class="sc"><div class="under">'+(isSpy?'<div class="big">🕵️</div><b class="word" style="font-size:26px">إنت برّه!</b><small>اسمع كلامهم وحاول تعرف الكلمة</small>':'<small>'+esc(cat.e+" "+cat.n)+'</small><b class="word">'+esc(item)+'</b>')+'</div><canvas id="cv" width="300" height="200"></canvas></div><button class="btn" id="nx" disabled>'+(i<P.length-1?"التالي":"ابدأ الأسئلة")+'</button></div>');
+var cv=$("cv"),ctx=cv.getContext("2d"),down=false,n=0;
+var g=ctx.createLinearGradient(0,0,300,200);g.addColorStop(0,"#a78bfa");g.addColorStop(1,"#6d28d9");ctx.fillStyle=g;ctx.fillRect(0,0,300,200);
+ctx.fillStyle="#fff";ctx.font="bold 24px Tahoma";ctx.textAlign="center";ctx.fillText("خرّبش هنا 👆",150,108);
+function er(e){if(!down)return;var r=cv.getBoundingClientRect();ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc((e.clientX-r.left)*300/r.width,(e.clientY-r.top)*200/r.height,22,0,7);ctx.fill();if(++n%6==0)chk()}
+function chk(){var d=ctx.getImageData(0,0,300,200).data,c=0,t=0;for(var k=3;k<d.length;k+=64){t++;if(d[k]<20)c++}if(c/t>.3)$("nx").disabled=false}
+cv.addEventListener("pointerdown",function(e){down=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}er(e)});
+cv.addEventListener("pointermove",er);
+cv.addEventListener("pointerup",function(){down=false});
+cv.addEventListener("pointercancel",function(){down=false});
+$("nx").onclick=function(){if(i<P.length-1)pass(i+1);else{order=sh(P.map(function(_,k){return k}));qi=0;ask()}}}
+function ask(){
+var a=P[order[qi]],b=P[order[(qi+1)%order.length]],last=qi==order.length-1;
+show('<div class="card c"><div class="sign">⏳ وقت الأسئلة</div><p class="sub">اسأل سؤال عن الكلمة من غير ما تقولها. والجاسوس لازم يتحامى!</p><div class="duel"><div>'+a.a+'<br><b>'+esc(a.n)+'</b></div><div class="ar">يسأل ⬅️</div><div>'+b.a+'<br><b>'+esc(b.n)+'</b></div></div><button class="btn" id="nx">'+(last?"🗳️ ابدأ التصويت":"التالي")+'</button></div>');
+$("nx").onclick=function(){if(last)vote();else{qi++;ask()}}}
+function vote(){
+var h='<div class="card c"><h3>🗳️ مين الجاسوس؟</h3><p class="sub">اتفقوا مع بعض واختاروا مين تشكّوا فيه</p>';
+P.forEach(function(p,k){h+='<div class="pl" style="background:'+COL[k%COL.length]+';cursor:pointer" data-v="'+k+'"><span class="av">'+p.a+'</span><b>'+esc(p.n)+'</b></div>'});
+show(h+'</div>');
+Array.prototype.forEach.call(root.querySelectorAll("[data-v]"),function(b){b.onclick=function(){picked(+b.getAttribute("data-v"))}})}
+function picked(v){if(v==spy)guess();else finish(false,false)}
+function guess(){
+var o=sh([item].concat(sh(cat.i.filter(function(x){return x!==item})).slice(0,5)));
+var h='<div class="card c"><div class="big">🎯</div><h3>كشفتوه! الجاسوس كان '+esc(P[spy].n)+'</h3><p class="sub">دلوقتي '+esc(P[spy].n)+' يخمّن الكلمة السرية. لو خمّنها صح هيكسب!</p>';
+o.forEach(function(t){h+='<button class="btn o" data-t="'+esc(t)+'">'+esc(t)+'</button>'});
+show(h+'</div>');
+Array.prototype.forEach.call(root.querySelectorAll("[data-t]"),function(b){b.onclick=function(){finish(true,b.getAttribute("data-t")===item)}})}
+function finish(caught,ok){
+var msg,e;
+if(!caught){sc[spy]=(sc[spy]||0)+2;e="😈";msg="الجاسوس نجا! كان "+P[spy].n}
+else if(ok){sc[spy]=(sc[spy]||0)+1;e="😮";msg="الجاسوس اتمسك بس خمّن الكلمة صح!"}
+else{P.forEach(function(_,k){if(k!=spy)sc[k]=(sc[k]||0)+1});e="🎉";msg="كسبتوا! الجاسوس غلط في التخمين"}
+var rank=P.map(function(p,k){return{p:p,s:sc[k]||0}}).sort(function(a,b){return b.s-a.s});
+var h='<div class="card c"><div class="big">'+e+'</div><div class="res">'+esc(msg)+'</div><p class="sub">الجاسوس: '+P[spy].a+' '+esc(P[spy].n)+'<br>الكلمة: <b>'+esc(item)+'</b></p><h3>🏆 النقاط</h3>';
+rank.forEach(function(r){h+='<div class="row"><span>'+r.p.a+' '+esc(r.p.n)+'</span><b>'+r.s+'</b></div>'});
+h+='<button class="btn" id="nr">🔄 جولة جديدة</button><button class="btn o" id="np">👥 غيّر اللاعبين</button></div>';
+show(h);
+$("nr").onclick=cats;$("np").onclick=players}
+home();
+})();
+</script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>
